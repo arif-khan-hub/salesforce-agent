@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Salesforce Agent</title>
+</head>
+<body>
+  <h3>Chat with our Agent</h3>
+
+  <!-- Container for the embedded service -->
+  <div id="embedded-messaging"></div>
+  
+  <script type='text/javascript'>
+    function initEmbeddedMessaging() {
+      try {
+        embeddedservice_bootstrap.settings.language = 'en_US';
+        embeddedservice_bootstrap.init(
+          '00DgK00000B8RPl',
+          'Service_Agent_ESD',
+          'https://orgfarm-279d0fc6a3-dev-ed.develop.my.site.com/ESWServiceAgentESD1757685378292',
+          {
+            scrt2URL: 'https://orgfarm-279d0fc6a3-dev-ed.develop.my.salesforce-scrt.com'
+          }
+        );
+      } catch (err) {
+        console.error('Error loading Embedded Messaging: ', err);
+      }
+    };
+  </script>
+
+  <script type='text/javascript' 
+          src='https://orgfarm-279d0fc6a3-dev-ed.develop.my.site.com/ESWServiceAgentESD1757685378292/assets/js/bootstrap.min.js' 
+          onload='initEmbeddedMessaging()'>
+  </script>
+</body>
+</html>
